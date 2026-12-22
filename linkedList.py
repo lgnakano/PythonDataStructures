@@ -227,3 +227,34 @@ class LinkedList:
             first = first.next
         self.head = dummy.next
 
+    def reorder_list(self):
+        """Reorder the list: first, last, second, second to last, and so on."""
+        if self.head is None or self.head.next is None:
+            return
+        slow = self.head
+        fast = self.head
+        while fast is not None and fast.next is not None:
+            slow = slow.next
+            fast = fast.next.next
+        second = slow.next
+        # second has the second half of the list.
+        # We need to flip the order of that list.
+        slow.next = None
+        prev = None
+        current = second
+        while current is not None:
+            next_node = current.next
+            current.next = prev
+            prev = current
+            current = next_node
+        # prev now points to the start of the second half
+        first = self.head
+        second = prev
+        # flipped the order. Second has the
+        while second is not None:
+            first_next = first.next
+            second_next = second.next
+            first.next = second
+            second.next = first_next
+            first = first_next
+            second = second_next

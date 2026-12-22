@@ -415,3 +415,37 @@ ll5.print_list()
 print("-----------------------------------")
 
 
+print("Test for reorder list")
+
+my_list = LinkedList(1)
+my_list.append(2)
+my_list.append(3)
+my_list.append(4)
+my_list.append(5)
+print("Before:", end=" ")
+my_list.print_list()
+my_list.reorder_list()
+print("After: ", end=" ")
+my_list.print_list()
+
+even_list = LinkedList(1)
+even_list.append(2)
+even_list.append(3)
+even_list.append(4)
+print("Before:", end=" ")
+even_list.print_list()
+even_list.reorder_list()
+print("After: ", end=" ")
+even_list.print_list()
+
+
+
+"""
+    EXPECTED OUTPUT:
+    ----------------
+    Before: 1 -> 2 -> 3 -> 4 -> 5
+    After:  1 -> 5 -> 2 -> 4 -> 3
+    Before: 1 -> 2 -> 3 -> 4
+    After:  1 -> 4 -> 2 -> 3
+
+"""
