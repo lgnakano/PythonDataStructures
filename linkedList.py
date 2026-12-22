@@ -258,3 +258,31 @@ class LinkedList:
             second.next = first_next
             first = first_next
             second = second_next
+
+    def add_two_numbers(self, other):
+        """Return a new LinkedList holding this number plus the number in
+        other.
+        """
+        # Write your code here
+        return_value = LinkedList(0)
+        return_value.make_empty()
+        first_current = self.head
+        second_current = other.head
+        carry_over = 0
+        while first_current != None or second_current != None:
+            if first_current != None:
+                first_digit = first_current.value
+                first_current = first_current.next
+            else:
+                first_digit = 0
+            if second_current != None:
+                second_digit = second_current.value
+                second_current = second_current.next
+            else:
+                second_digit = 0
+            return_value.append((first_digit + second_digit + carry_over )%10)
+            carry_over = (first_digit + second_digit + carry_over ) // 10
+        if carry_over != 0:
+            return_value.append(carry_over)
+        return return_value
+

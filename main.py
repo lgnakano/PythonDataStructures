@@ -449,3 +449,31 @@ even_list.print_list()
     After:  1 -> 4 -> 2 -> 3
 
 """
+
+print('Test for add_two_numbers')
+
+# 342 + 465 = 807, stored with the ones digit first
+print('first list')
+list1 = LinkedList(2)
+list1.append(4)
+list1.append(3)
+list1.print_list()
+print('second list:')
+list2 = LinkedList(5)
+list2.append(6)
+list2.append(4)
+list2.print_list()
+print('result list:')
+list1.add_two_numbers(list2).print_list()
+
+print("Next test")
+# 99 + 1 = 100: the last carry makes a new digit
+list3 = LinkedList(9)
+list3.append(9)
+print('first list:')
+list3.print_list()
+list4 = LinkedList(1)
+print('second list:')
+list4.print_list()
+print('result:')
+list3.add_two_numbers(list4).print_list()
